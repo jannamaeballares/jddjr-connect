@@ -1,0 +1,634 @@
+
+/* =================================
+   JDDJR CONNECT - CLIENT DASHBOARD
+================================= */
+
+:root {
+    --primary: #2864ed;
+    --sidebar: #030b1c;
+    --background: #f6f9fc;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #64748b;
+    --border: #dce4ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* MAIN LAYOUT */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 208px;
+    min-width: 208px;
+    background: var(--sidebar);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    height: 59px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
+    border-bottom: 1px solid #1e293b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sidebar-brand strong {
+    color: #f59e0b;
+}
+
+.brand-icon {
+    background: #2864ed;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.sidebar-menu {
+    padding: 10px 8px;
+    flex: 1;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 37px;
+    padding: 0 10px;
+    margin-bottom: 3px;
+    border-radius: 10px;
+    color: #d3dceb;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.menu-link svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.menu-link:hover {
+    background: #18263e;
+    color: #ffffff;
+}
+
+.menu-link.active {
+    background: #3b82f6;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar-bottom {
+    padding: 10px 8px;
+    border-top: 1px solid #1e293b;
+}
+
+.logout-link {
+    margin: 0;
+    color: #a5b4c8;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 208px;
+    width: calc(100% - 208px);
+    min-width: 0;
+}
+
+/* TOP BAR */
+
+.topbar {
+    height: 52px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.page-heading {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.current-date {
+    font-size: 10px;
+    color: var(--muted);
+    font-family: monospace;
+}
+
+.icon-button {
+    background: transparent;
+    border: none;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+.icon-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.profile-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.profile-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e5edff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.dropdown-arrow {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* DASHBOARD BODY */
+
+.dashboard-content {
+    padding: 20px;
+}
+
+/* WELCOME */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.welcome-section h1 {
+    font-size: 20px;
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+.welcome-section p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.request-button {
+    background: var(--primary);
+    color: white;
+    padding: 9px 13px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.request-button:hover {
+    background: #1d4ed8;
+}
+
+.request-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 16px;
+    min-height: 118px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+}
+
+.card-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.card-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.card-icon.blue {
+    background: #e8efff;
+    color: #2864ed;
+}
+
+.card-icon.orange {
+    background: #fff3e3;
+    color: #f08a00;
+}
+
+.card-icon.green {
+    background: #e4f8f0;
+    color: #059669;
+}
+
+.card-icon.purple {
+    background: #f1eaff;
+    color: #9333ea;
+}
+
+.card-arrow {
+    width: 14px;
+    height: 14px;
+    color: #64748b;
+}
+
+.summary-card h2 {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+.summary-card p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* DASHBOARD PANELS */
+
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: 1.15fr 1.15fr 1.15fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.dashboard-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 20px;
+    min-width: 0;
+    min-height: 470px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.panel-heading h3 {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.panel-heading a {
+    color: var(--primary);
+    font-size: 10px;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 65px 10px;
+    color: var(--muted);
+}
+
+.empty-icon {
+    margin: 0 auto 12px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-icon svg {
+    color: #94a3b8;
+}
+
+.empty-state h4 {
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* CALENDAR */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0 18px;
+}
+
+.calendar-header h4 {
+    font-size: 14px;
+}
+
+.calendar-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.calendar-controls button {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+}
+
+.calendar-controls svg {
+    width: 15px;
+    height: 15px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.calendar-day {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 10px 0;
+}
+
+.calendar-date {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.calendar-date.today {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.calendar-date.empty {
+    visibility: hidden;
+}
+
+/* NOTIFICATIONS */
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.notification-icon {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.notification-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.notification-item h4 {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.notification-item p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    --background: #111827;
+    --surface: #1e293b;
+    --text: #f8fafc;
+    --muted: #a5b4c8;
+    --border: #334155;
+}
+
+body.dark-mode .topbar,
+body.dark-mode .dashboard-panel,
+body.dark-mode .summary-card {
+    background: var(--surface);
+}
+
+body.dark-mode .icon-button,
+body.dark-mode .calendar-controls button {
+    color: #f8fafc;
+}
+
+body.dark-mode .notification-item,
+body.dark-mode .empty-icon {
+    background: #27364b;
+}
+
+body.dark-mode .notification-item h4,
+body.dark-mode .empty-state h4 {
+    color: #f8fafc;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .dashboard-panels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notifications-panel {
+        grid-column: 1 / -1;
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 850px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .sidebar-brand span,
+    .menu-link span {
+        display: none;
+    }
+
+    .menu-link {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-content {
+        padding: 14px;
+    }
+
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .notifications-panel {
+        grid-column: auto;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-section h1 {
+        font-size: 17px;
+    }
+
+    .current-date {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .profile-menu > span:not(.dropdown-arrow) {
+        display: none;
+    }
+
+    .dashboard-panel {
+        min-height: 300px;
+        padding: 15px;
+    }
+
+    .calendar-date {
+        min-height: 43px;
+    }
+}
