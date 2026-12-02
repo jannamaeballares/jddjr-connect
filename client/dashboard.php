@@ -45,7 +45,7 @@ $summaryCards = [
     <title>Client Dashboard | JDDJR Connect</title>
 
     <link rel="stylesheet"
-          href="<?= $baseUrl ?>/public/assets/css/client-dashboard.css">
+      href="<?= $baseUrl ?>/public/assets/css/client-dashboard.css?v=20261201">
 </head>
 
 <body>
@@ -217,7 +217,7 @@ $summaryCards = [
                     </div>
 
                     <span><?= htmlspecialchars($userName) ?></span>
-                    <span class="dropdown-arrow">⌄</span>
+                    <span class="dropdown-arrow"></span>
                 </div>
 
             </div>
@@ -239,11 +239,18 @@ $summaryCards = [
                     <p>Here's an overview of your account activity.</p>
                 </div>
 
-                <a href="<?= $baseUrl ?>/public/services.php"
-                   class="request-button">
+                <button
+                    type="button"
+                    class="request-button"
+                    id="openServiceModal"
+                    onclick="
+                        document.getElementById('serviceModal').hidden = false;
+                        document.body.classList.add('modal-open');
+                "
+                >
                     <svg><use href="#icon-plus"/></svg>
                     Request a Service
-                </a>
+                </button>
 
             </div>
 
@@ -387,6 +394,113 @@ $summaryCards = [
 
     </main>
 
+</div>
+
+
+<!-- REQUEST SERVICE MODAL -->
+<div class="service-modal-overlay" id="serviceModal" hidden>
+
+    <div class="service-modal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+
+        <div class="service-modal-header">
+            <div>
+                <h2 id="serviceModalTitle">Request a Service</h2>
+                <p>Fill out the details below to submit your request.</p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeServiceModal"
+                aria-label="Close modal"
+                onclick="
+                    document.getElementById('serviceModal').hidden = true;
+                    document.body.classList.remove('modal-open');
+                "
+            >
+                &times;
+            </button>
+        </div>
+
+        <form action="<?= $baseUrl ?>/client/application-submit.php" method="POST"
+              id="serviceRequestForm">
+
+            <input type="hidden" name="csrf_token"
+                   value="<?= e(csrf_token()) ?>">
+
+            <div class="service-form-group">
+                <label for="serviceType">Select a Service *</label>
+
+                <select name="service_type" id="serviceType" required>
+                    <option value="">Choose a service</option>
+                    <option value="BIR Registration" data-price="5000">
+                        BIR Registration
+                    </option>
+                    <option value="SEC Stock Corporation" data-price="15000">
+                        SEC Stock Corporation
+                    </option>
+                    <option value="DTI New Registration" data-price="3000">
+                        DTI New Registration
+                    </option>
+                    <option value="Mayor's Permit" data-price="5000">
+                        Mayor's Permit
+                    </option>
+                    <option value="Barangay Clearance" data-price="2500">
+                        Barangay Clearance
+                    </option>
+                </select>
+            </div>
+
+            <div class="estimate-box" id="estimateBox" hidden>
+                <span>Starting estimate</span>
+                <strong id="estimatePrice">₱0.00</strong>
+                <small>Final pricing will depend on your requirements and admin review.</small>
+            </div>
+
+            <div class="service-form-group">
+                <label for="serviceDescription">
+                    Describe Your Requirements *
+                </label>
+
+                <textarea
+                    name="description"
+                    id="serviceDescription"
+                    rows="5"
+                    maxlength="5000"
+                    placeholder="Tell us more about the service you need..."
+                    required></textarea>
+            </div>
+
+            <div class="service-form-group">
+                <label for="preferredContact">Preferred Contact Method *</label>
+
+                <select name="preferred_contact" id="preferredContact" required>
+                    <option value="email">Email</option>
+                    <option value="phone">Phone</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button
+                    type="button"
+                    class="cancel-button"
+                    id="cancelServiceModal"
+                    onclick="
+                        document.getElementById('serviceModal').hidden = true;
+                        document.body.classList.remove('modal-open');
+                    "
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="submit-service-button">
+                    Submit Application
+                </button>
+            </div>
+
+        </form>
+
+    </div>
 </div>
 
 <script src="<?= $baseUrl ?>/public/assets/js/client-dashboard.js"></script>

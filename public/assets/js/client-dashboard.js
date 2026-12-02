@@ -1,5 +1,4 @@
-
-document.addEventListener("DOMContentLoaded", function () {
+function initDashboard() {
 
     // =========================
     // CURRENT DATE AND TIME
@@ -8,6 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const currentDate = document.getElementById("currentDate");
 
     function updateDateTime() {
+        if (!currentDate) return;
+
         const now = new Date();
 
         currentDate.textContent = now.toLocaleString("en-US", {
@@ -34,7 +35,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const monthDisplay = document.getElementById("calendarMonth");
     const calendarDates = document.getElementById("calendarDates");
-
     const previousButton = document.getElementById("prevMonth");
     const nextButton = document.getElementById("nextMonth");
 
@@ -42,24 +42,20 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentYear = new Date().getFullYear();
 
     function renderCalendar() {
+        if (!monthDisplay || !calendarDates) return;
 
         const firstDay = new Date(
-            currentYear,
-            currentMonth,
-            1
+            currentYear, currentMonth, 1
         ).getDay();
 
         const totalDays = new Date(
-            currentYear,
-            currentMonth + 1,
-            0
+            currentYear, currentMonth + 1, 0
         ).getDate();
 
         const today = new Date();
 
         monthDisplay.textContent = new Date(
-            currentYear,
-            currentMonth
+            currentYear, currentMonth
         ).toLocaleString("en-US", {
             month: "long",
             year: "numeric"
@@ -67,19 +63,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         calendarDates.innerHTML = "";
 
-        // Empty spaces before the first day
         for (let i = 0; i < firstDay; i++) {
-
             const empty = document.createElement("div");
-
             empty.className = "calendar-date empty";
-
             calendarDates.appendChild(empty);
         }
 
-        // Generate calendar dates
         for (let day = 1; day <= totalDays; day++) {
-
             const dateElement = document.createElement("div");
 
             dateElement.className = "calendar-date";
@@ -97,29 +87,31 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    previousButton.addEventListener("click", function () {
+    if (previousButton) {
+        previousButton.addEventListener("click", function () {
+            currentMonth--;
 
-        currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
 
-        if (currentMonth < 0) {
-            currentMonth = 11;
-            currentYear--;
-        }
+            renderCalendar();
+        });
+    }
 
-        renderCalendar();
-    });
+    if (nextButton) {
+        nextButton.addEventListener("click", function () {
+            currentMonth++;
 
-    nextButton.addEventListener("click", function () {
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
 
-        currentMonth++;
-
-        if (currentMonth > 11) {
-            currentMonth = 0;
-            currentYear++;
-        }
-
-        renderCalendar();
-    });
+            renderCalendar();
+        });
+    }
 
     renderCalendar();
 
@@ -130,21 +122,118 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const themeToggle = document.getElementById("themeToggle");
 
-    themeToggle.addEventListener("click", function () {
+    if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
 
-        document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
 
-        const isDark = document.body.classList.contains("dark-mode");
+            localStorage.setItem(
+                "jddjr-theme",
+                isDark ? "dark" : "light"
+            );
+        });
+    }
 
-        localStorage.setItem("jddjr-theme", isDark ? "dark" : "light");
-
-    });
-
-    // Restore previously selected theme
     const savedTheme = localStorage.getItem("jddjr-theme");
 
     if (savedTheme === "dark") {
         document.body.classList.add("dark-mode");
     }
 
-});
+
+    // =========================
+    // REQUEST SERVICE MODAL
+    // =========================
+
+    const serviceModal = document.getElementById("serviceModal");
+    const openServiceModal = document.getElementById("openServiceModal");
+    const closeServiceModal = document.getElementById("closeServiceModal");
+    const cancelServiceModal = document.getElementById("cancelServiceModal");
+
+    const serviceType = document.getElementById("serviceType");
+    const estimateBox = document.getElementById("estimateBox");
+    const estimatePrice = document.getElementById("estimatePrice");
+
+    function openModal() {
+        if (!serviceModal) {
+            console.error("Service modal was not found in dashboard.php");
+            return;
+        }
+
+        serviceModal.hidden = false;
+        document.body.classList.add("modal-open");
+    }
+
+    function closeModal() {
+        if (!serviceModal) return;
+
+        serviceModal.hidden = true;
+        document.body.classList.remove("modal-open");
+    }
+
+    if (openServiceModal) {
+        openServiceModal.addEventListener("click", openModal);
+    } else {
+        console.error("Request a Service button was not found.");
+    }
+
+    if (closeServiceModal) {
+        closeServiceModal.addEventListener("click", closeModal);
+    }
+
+    if (cancelServiceModal) {
+        cancelServiceModal.addEventListener("click", closeModal);
+    }
+
+    if (serviceModal) {
+        serviceModal.addEventListener("click", function (event) {
+            if (event.target === serviceModal) {
+                closeModal();
+            }
+        });
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (
+            event.key === "Escape" &&
+            serviceModal &&
+            !serviceModal.hidden
+        ) {
+            closeModal();
+        }
+    });
+
+
+    // =========================
+    // SERVICE PRICE ESTIMATE
+    // =========================
+
+    if (serviceType && estimateBox && estimatePrice) {
+        serviceType.addEventListener("change", function () {
+            const selectedOption =
+                serviceType.options[serviceType.selectedIndex];
+
+            const price = selectedOption.dataset.price;
+
+            if (price) {
+                estimatePrice.textContent =
+                    Number(price).toLocaleString("en-PH", {
+                        style: "currency",
+                        currency: "PHP"
+                    });
+
+                estimateBox.hidden = false;
+            } else {
+                estimateBox.hidden = true;
+            }
+        });
+    }
+
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDashboard);
+} else {
+    initDashboard();
+}

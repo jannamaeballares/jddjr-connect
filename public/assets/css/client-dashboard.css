@@ -632,3 +632,317 @@ body.dark-mode .empty-state h4 {
         min-height: 43px;
     }
 }
+
+
+/* =================================
+   REQUEST SERVICE MODAL
+================================= */
+
+.service-modal-overlay[hidden] {
+    display: none !important;
+}
+
+.service-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 11, 28, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.service-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 25px;
+    color: #111827;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.service-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.service-modal-header h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.service-modal-header p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: #64748b;
+    line-height: 1;
+}
+
+.service-form-group {
+    margin-bottom: 18px;
+}
+
+.service-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.service-form-group select,
+.service-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ed;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #111827;
+    background: #ffffff;
+    outline: none;
+}
+
+.service-form-group select:focus,
+.service-form-group textarea:focus {
+    border-color: #2864ed;
+    box-shadow: 0 0 0 3px rgba(40, 100, 237, 0.1);
+}
+
+.service-form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.estimate-box {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.estimate-box[hidden] {
+    display: none !important;
+}
+
+.estimate-box span {
+    font-size: 11px;
+    color: #475569;
+}
+
+.estimate-box strong {
+    font-size: 21px;
+    color: #1d4ed8;
+}
+
+.estimate-box small {
+    font-size: 10px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.submit-service-button {
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cancel-button {
+    background: #f1f5f9;
+    border: 1px solid #dce4ed;
+    color: #334155;
+}
+
+.submit-service-button {
+    background: #2864ed;
+    border: none;
+    color: #ffffff;
+}
+
+.submit-service-button:hover {
+    background: #1d4ed8;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .service-modal {
+        padding: 20px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .submit-service-button {
+        width: 100%;
+    }
+}
+
+
+/* =================================
+   REQUEST SERVICE MODAL - FIX
+================================= */
+
+.service-modal-overlay[hidden] {
+    display: none !important;
+}
+
+.service-modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(3, 11, 28, 0.65) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999999 !important;
+}
+
+.service-modal {
+    background: #ffffff !important;
+    color: #111827 !important;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.service-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.service-modal-header h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+    color: #111827;
+}
+
+.service-modal-header p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.service-form-group {
+    margin-bottom: 18px;
+}
+
+.service-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.service-form-group select,
+.service-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ed;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #111827;
+    background: #ffffff;
+}
+
+.service-form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.estimate-box {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.estimate-box[hidden] {
+    display: none !important;
+}
+
+.estimate-box strong {
+    font-size: 21px;
+    color: #1d4ed8;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.submit-service-button {
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-button {
+    background: #f1f5f9;
+    border: 1px solid #dce4ed;
+    color: #334155;
+}
+
+.submit-service-button {
+    background: #2864ed;
+    border: none;
+    color: #ffffff;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
